@@ -13,14 +13,29 @@ let hosts = ['https://eapi.pcloud.com', 'https://api.pcloud.com'];
 let running = false;
 let problem = code ? '' : 'noLink';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Everything should land directly in the owner's folder, so we send no "names" (with it pCloud
+// makes a "Files from <names>" subfolder). If pCloud insists on one, this label is used and
+// Sredi.command moves the files back up.
+const NO_NAME = 'ohne Namen';
+let needNames = false;
+
+// "29.12.2026 21-10-05 Amra k7q.jpg": upload time, guest name, and a tail so nothing collides.
+function stamp(file, guest) {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  const ext = /\.([a-z0-9]{1,8})$/i.exec(file.name)?.[1];
+  const tail = Math.random().toString(36).slice(2, 5);
+  const when = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
+  return [when, guest, tail].filter(Boolean).join(' ') + (ext ? `.${ext}` : '');
+}
 
 function send(host, item, onProgress) {
   return new Promise((resolve, reject) => {
     const form = new FormData();
-    const guest = safe($('name').value, 40);
-    form.append('file', item.file, (guest ? `${guest}_` : '') + safe(item.file.name, 120));
+    const label = needNames ? NO_NAME : '';
+    form.append('file', item.file, item.sendAs);
     const x = new XMLHttpRequest();
-    x.open('POST', `${host}/uploadtolink?code=${encodeURIComponent(code)}&names=${encodeURIComponent(guest || 'Gast')}&nopartial=1`);
+    x.open('POST', `${host}/uploadtolink?code=${encodeURIComponent(code)}${label ? `&names=${encodeURIComponent(label)}` : ''}&nopartial=1&renameifexists=1`);
     x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     x.onerror = () => reject({ result: -1 });
     x.onload = () => {
@@ -55,6 +70,7 @@ async function run() {
         break;
       } catch (e) {
         const final = [2012, 7002, 7004, 7007, 7008, 2008].includes(e.result);
+        if (!final && e.result > 0 && !needNames) { needNames = true; attempt--; continue; }
         if (!final && attempt < 4) { item.state = 'retrying'; render(item); await sleep(2000 * attempt); continue; }
         item.state = 'failed';
         item.error = [2012, 7002, 7004].includes(e.result) ? 'closed' : [7007, 7008, 2008].includes(e.result) ? 'e_storage_full' : 'e_generic';
@@ -132,6 +148,13 @@ for (const [button, input] of [['choose', 'media'], ['chooseFiles', 'anyfile']])
   $(button).addEventListener('click', () => $(input).click());
   $(input).addEventListener('change', (e) => { add([...e.target.files]); e.target.value = ''; });
 }
-$('send').addEventListener('click', () => { for (const i of items.filter((x) => x.state === 'selected')) { i.state = 'waiting'; render(i); } run(); });
+$('send').addEventListener('click', () => {
+  const guest = safe($('name').value, 40);
+  for (const i of items.filter((x) => x.state === 'selected')) {
+    Object.assign(i, { guest, sendAs: stamp(i.file, guest), state: 'waiting' });
+    render(i);
+  }
+  run();
+});
 window.addEventListener('beforeunload', (e) => { if (items.some((i) => !['done', 'failed'].includes(i.state))) e.preventDefault(); });
 initI18n(renderPage);
