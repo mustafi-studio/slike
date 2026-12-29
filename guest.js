@@ -19,14 +19,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const NO_NAME = 'ohne Namen';
 let needNames = false;
 
-// "29.12.2026 21-10-05 Amra k7q.jpg": upload time, guest name, and a tail so nothing collides.
+// "29.12.2026 Amra 21-10.jpg": date, sender ("Gast" without a name), upload time.
+// Equal names are safe: each upload gets its own pCloud folder, and Sredi.command numbers them.
 function stamp(file, guest) {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
   const ext = /\.([a-z0-9]{1,8})$/i.exec(file.name)?.[1];
-  const tail = Math.random().toString(36).slice(2, 5);
-  const when = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
-  return [when, guest, tail].filter(Boolean).join(' ') + (ext ? `.${ext}` : '');
+  const day = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+  return `${day} ${guest || 'Gast'} ${p(d.getHours())}-${p(d.getMinutes())}` + (ext ? `.${ext}` : '');
 }
 
 function send(host, item, onProgress) {
