@@ -1,6 +1,7 @@
 const T = {
   en: {
     headline_wedding: 'Our wedding through your eyes', headline_engagement: 'Our engagement through your eyes', headline_birthday: 'The birthday through your eyes', headline_other: 'Our celebration through your eyes',
+    shareLink: 'This is a sharing link: guests could look into your folder. Use “Request files” instead.', refused: 'pCloud does not accept this link (wrong, deleted or expired).',
     linkLabel: 'pCloud file request link', linkHelp: 'pCloud: right-click the folder → Request files → copy the link and paste it here.', copy: 'Copy guest page address', copied: 'Copied', badLink: 'Paste the pCloud link first', noLink: 'This page needs the QR code from your invitation.',
     send: 'Upload now', limit: 'max. {max} per file', private: 'Only {names} and their photographer can see your uploads.', gallery: 'Private gallery',
     eventTitle: 'Event and card', eventType: 'Occasion', wedding: 'Wedding', engagement: 'Engagement', birthday: 'Birthday', other: 'Other', eventNames: 'Name(s)', eventDate: 'Date (optional)', customHeadline: 'Own headline (optional)', save: 'Save', saved: 'Saved', card: 'Download card (PNG)', testCard: 'TEST – DO NOT PRINT', allEvents: 'All events', event: 'Event',
@@ -25,6 +26,7 @@ const T = {
   },
   de: {
     headline_wedding: 'Unsere Hochzeit durch eure Augen', headline_engagement: 'Unsere Verlobung durch eure Augen', headline_birthday: 'Der Geburtstag durch eure Augen', headline_other: 'Unser Fest durch eure Augen',
+    shareLink: 'Das ist ein Freigabe-Link: Gäste könnten in deinen Ordner sehen. Bitte „Dateien anfordern“ verwenden.', refused: 'pCloud akzeptiert diesen Link nicht (falsch, gelöscht oder abgelaufen).',
     linkLabel: 'pCloud-Link „Dateien anfordern“', linkHelp: 'pCloud: Rechtsklick auf den Ordner → Dateien anfordern → Link kopieren und hier einfügen.', copy: 'Adresse der Gästeseite kopieren', copied: 'Kopiert', badLink: 'Bitte zuerst den pCloud-Link einfügen', noLink: 'Bitte öffne diese Seite über den QR-Code der Einladung.',
     send: 'Jetzt hochladen', limit: 'max. {max} pro Datei', private: 'Nur {names} und ihr Fotograf haben Zugriff auf deine Uploads.', gallery: 'Private Galerie',
     eventTitle: 'Anlass und Karte', eventType: 'Anlass', wedding: 'Hochzeit', engagement: 'Verlobung', birthday: 'Geburtstag', other: 'Anderes', eventNames: 'Name(n)', eventDate: 'Datum (optional)', customHeadline: 'Eigene Überschrift (optional)', save: 'Speichern', saved: 'Gespeichert', card: 'Karte laden (PNG)', testCard: 'TEST – NICHT DRUCKEN', allEvents: 'Alle Anlässe', event: 'Anlass',
@@ -49,6 +51,7 @@ const T = {
   },
   bs: {
     headline_wedding: 'Naše vjenčanje vašim očima', headline_engagement: 'Naše zaruke vašim očima', headline_birthday: 'Rođendan vašim očima', headline_other: 'Naše slavlje vašim očima',
+    shareLink: 'Ovo je link za dijeljenje: gosti bi mogli gledati vaš folder. Koristite „Request files“ (Dateien anfordern).', refused: 'pCloud ne prihvata ovaj link (pogrešan, obrisan ili istekao).',
     linkLabel: 'pCloud link za slanje fajlova', linkHelp: 'pCloud: desni klik na mapu → Request files (Zatraži datoteke) → kopirajte link i zalijepite ovdje.', copy: 'Kopiraj adresu strane za goste', copied: 'Kopirano', badLink: 'Prvo zalijepite pCloud link', noLink: 'Otvorite ovu stranu preko QR koda s pozivnice.',
     send: 'Prenesi sada', limit: 'najviše {max} po datoteci', private: 'Samo {names} i njihov fotograf imaju pristup vašim datotekama.', gallery: 'Privatna galerija',
     eventTitle: 'Slavlje i kartica', eventType: 'Vrsta slavlja', wedding: 'Svadba', engagement: 'Vjeridba', birthday: 'Rođendan', other: 'Drugo', eventNames: 'Ime (ili imena)', eventDate: 'Datum (neobavezno)', customHeadline: 'Vlastiti naslov (neobavezno)', save: 'Spremi', saved: 'Spremljeno', card: 'Preuzmi karticu (PNG)', testCard: 'TEST – NE ŠTAMPATI', allEvents: 'Sva slavlja', event: 'Slavlje',
