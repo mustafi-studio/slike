@@ -20,7 +20,7 @@ function send(host, item, onProgress) {
     const guest = safe($('name').value, 40);
     form.append('file', item.file, (guest ? `${guest}_` : '') + safe(item.file.name, 120));
     const x = new XMLHttpRequest();
-    x.open('POST', `${host}/uploadtolink?code=${encodeURIComponent(code)}&nopartial=1`);
+    x.open('POST', `${host}/uploadtolink?code=${encodeURIComponent(code)}&names=${encodeURIComponent(guest || 'Gast')}&nopartial=1`);
     x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     x.onerror = () => reject({ result: -1 });
     x.onload = () => {
