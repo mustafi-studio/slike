@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src https://api.pcloud.com https://eapi.pcloud.com; object-src 'none'; base-uri 'none'">
+<title>Mustafi Studio</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="qrcode.js"></script>
+<script type="module" src="card.js"></script>
+</head>
+<body>
+<nav class="langs" aria-label="Language"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="bs">BS</button></nav>
+<main class="maker">
+  <img class="studio-head" src="studio.png" alt="Mustafi Studio">
+  <label><span class="label" data-i18n="linkLabel"></span><input type="text" id="link" autocomplete="off"></label>
+  <p class="hint" data-i18n="linkHelp"></p>
+  <label><span class="label" data-i18n="eventType"></span><select id="type">
+    <option value="wedding" data-i18n="wedding"></option><option value="engagement" data-i18n="engagement"></option>
+    <option value="birthday" data-i18n="birthday"></option><option value="other" data-i18n="other"></option></select></label>
+  <label><span class="label" data-i18n="eventNames"></span><input type="text" id="names" maxlength="60"></label>
+  <label><span class="label" data-i18n="eventDate"></span><input type="text" id="date" maxlength="40"></label>
+  <p class="error" id="problem" data-i18n="badLink" hidden></p>
+  <canvas id="card" width="1240" height="1748"></canvas>
+  <button type="button" class="primary" id="download" data-i18n="card" disabled></button>
+  <button type="button" id="copy" data-i18n="copy" disabled></button>
+  <p class="url" id="url"></p>
+</main>
+</body>
+</html>
